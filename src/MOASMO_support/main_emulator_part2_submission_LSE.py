@@ -21,8 +21,8 @@ if iter==0:
 else:
     suffix = 'LSEnormKGE'
 
-inpath = f'/glade/campaign/cgd/tss/people/guoqiang/CTSM_CAMELS_proj/Calib_HH_emulator'
-outpath = f'/glade/campaign/cgd/tss/people/guoqiang/CTSM_CAMELS_proj/Calib_HH_emulator/run_allbasin_{suffix}/iter{iter}'
+inpath = f'/glade/campaign/univ/umsu0012/CTSM_CAMELS/Calib_HH_MOASMO'
+outpath = f'/glade/campaign/univ/umsu0012/CTSM_CAMELS/Calib_HH_MOASMO/run_allbasin_{suffix}/iter{iter}'
 os.makedirs(outpath, exist_ok=True)
 
 basins = [f'level1_{i}' for i in range(627)] # Just level-1
@@ -35,8 +35,8 @@ cpu_per_node = 128
 
 jobparams = [ "#PBS -N Emucalib", "#PBS -q main", 
               "#PBS -l select=1:ncpus=128", "#PBS -l walltime=12:00:00", 
-              "#PBS -l job_priority=economy",
-              "#PBS -A P08010000",
+              "#PBS -l job_priority=premium",
+              "#PBS -A UMSU0012",
              "\n",
               "module load conda nco cdo",
              "conda activate npl-2024a-tgq",
@@ -56,9 +56,9 @@ for i in range(nbatch):
     newcommands = []
     for j in range(bstart, bend):
         if suffix == 'iter0':
-            infileij = f'{inpath}/{basins[j]}_calib/run_model/iter{iter}/commands_run_iter{iter}.txt'
+            infileij = f'{inpath}/{basins[j]}_MOASMOcalib/run_model/iter{iter}/commands_run_iter{iter}.txt'
         else:
-            infileij = f'{inpath}/{basins[j]}_calib/run_model_{suffix}/iter{iter}/commands_run_iter{iter}.txt'
+            infileij = f'{inpath}/{basins[j]}_MOASMOcalib/run_model/iter{iter}/commands_run_iter{iter}.txt'
         
         with open(infileij, 'r') as f:
             linesj = f.readlines()

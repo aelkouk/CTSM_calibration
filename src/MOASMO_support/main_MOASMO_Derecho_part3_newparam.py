@@ -52,9 +52,9 @@ if objfunc == 'twoerror':
     path_submit = f'{path_MOASMOcalib}/run_model'
     path_archive = f'{path_MOASMOcalib}/ctsm_outputs'
 elif objfunc == 'oneobjfunc':
-    path_paramset = f'{path_MOASMOcalib}/param_sets_normKGE'
-    path_submit = f'{path_MOASMOcalib}/run_model_normKGE'
-    path_archive = f'{path_MOASMOcalib}/ctsm_outputs_normKGE'   
+    path_paramset = f'{path_MOASMOcalib}/param_sets'
+    path_submit = f'{path_MOASMOcalib}/run_model'
+    path_archive = f'{path_MOASMOcalib}/ctsm_outputs'   
 elif objfunc == 'norm2err':
     path_paramset = f'{path_MOASMOcalib}/param_sets_norm2err'
     path_submit = f'{path_MOASMOcalib}/run_model_norm2err'
@@ -158,7 +158,8 @@ elif objfunc == 'norm2err':
     surrogate_model_train_and_pareto_points(file_parameter_list, file_param_all, file_metric_all, path_paramset, iterflag, num_per_iter, path_CTSM_base, normalize_y=True)
 elif objfunc == 'oneobjfunc' or objfunc == 'oneobjfunc_200iter0':
     # ad-hoc change
-    file_metric_all = [i.replace('all_metric.csv', 'many_metric.csv') for i in file_metric_all]
+    print(file_metric_all[0])
+    file_metric_all = [i.replace('all_metric.csv', 'many_metrics_mizuroute_s-1.csv') for i in file_metric_all]
     surrogate_model_train_and_pareto_points_oneobjfunc(file_parameter_list, file_param_all, file_metric_all, path_paramset, iterflag, num_per_iter, path_CTSM_base)
 
 # innums = [320, 380, 440, 500, 560] # from iter 0 to 1, 2, ...

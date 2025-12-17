@@ -14,14 +14,14 @@ level = sys.argv[2]
 # level = 'level1'
 clonecase = 'level1_0'
 
-projectcode = 'P08010000'
+projectcode = 'UMSU0012'
 
 infile_basin_info = f'/glade/work/guoqiang/CTSM_CAMELS/data_mesh_surf/HillslopeHydrology/CAMELS_{level}_basin_info.csv'
 inpath_camels_data = '/glade/campaign/ral/hap/common/camels/obs_flow_met'
 inpath_Qobs = '/glade/work/guoqiang/CTSM_CAMELS/CAMLES_Qobs'
 
-outpath_case = '/glade/work/guoqiang/CTSM_CAMELS/Calib_HH_MOASMO'
-outpath_out = '/glade/derecho/scratch/guoqiang/CTSM_outputs/CAMELS_Calib/Calib_HH_MOASMO'
+outpath_case = '/glade/campaign/univ/umsu0012/CTSM_CAMELS/Calib_HH_MOASMO'
+outpath_out = '/glade/derecho/scratch/elkoukah/CTSM_outputs/CAMELS_Calib/Calib_HH_MOASMO'
 outpath_config = f'{outpath_case}/configuration'
 outfile_config = f'{outpath_config}/{level}-{basin_num}_config.toml'
 
@@ -75,7 +75,7 @@ months_difference = (input_date.year - reference_date.year) * 12 + (input_date.m
 # CTSM configurations
 config_CTSM = {}
 config_CTSM['files'] = {}
-config_CTSM['files']['path_CTSM_source'] = '/glade/u/home/guoqiang/CTSM_repos/CTSM'
+config_CTSM['files']['path_CTSM_source'] = '/glade/work/elkoukah/dev_ctsm'
 config_CTSM['files']['path_CTSM_case'] = f'{outpath_case}/{level}_{basin_num}'
 config_CTSM['files']['path_CTSM_CIMEout'] = f'{outpath_out}/{level}_{basin_num}'
 config_CTSM['files']['file_CTSM_mesh'] = f'/glade/work/guoqiang/CTSM_CAMELS/data_mesh_surf/HillslopeHydrology/disaggregation/corrected_HCDN_nhru_final_671_buff_fix_holes.CAMELSandTDX_areabias_fix.simp0.001.{level}_polygons_neighbor_group_esmf_mesh_{basin_num}.nc'
@@ -137,15 +137,15 @@ config_CTSM['AddToNamelist']['user_nl_datm'] = ['']
 
 outformat = "hist_fincl2 = 'QRUNOFF','QDRAI','QOVER','QH2OSFC','QINFL','H2OSNO','QFLX_SNOW_DRAIN','QFLX_SOLIDEVAP_FROM_TOP_LAYER','SNOW_DEPTH','SNOWDP','SNO_T','SNO_Z','SNO_MELT','QSNOMELT','SOILICE','SOILLIQ','TOTSOILICE','TOTSOILLIQ','SOILWATER_10CM','TWS','ZWT','QINTR','LIQCAN','SNOCAN','QVEGE','QSOIL','QVEGT','FSH','EFLX_LH_TOT','Rnet','RAIN','SNOW','TBOT'"
 
-# finit = glob.glob(f'/glade/work/guoqiang/CTSM_CAMELS/Calib_HH_MOASMO/{level}_{basin_num}_SpinupFiles/*.clm2.r.*.nc')
-# if len(finit)==1:
-#     finit = finit[0]
-# else:
-#     sys.exit('Wrong finit file')
+finit = glob.glob(f'/glade/work/guoqiang/CTSM_CAMELS/Calib_HH_MOASMO/{level}_{basin_num}_SpinupFiles/*.clm2.r.*.nc')
+if len(finit)==1:
+    finit = finit[0]
+else:
+    sys.exit('Wrong finit file')
 
 config_CTSM['AddToNamelist']['user_nl_clm'] = ["use_hillslope = .true.", "use_hillslope_routing = .true.", "n_dom_pfts = 2",
                                               "hist_nhtfrq = 0,-24", "hist_mfilt = 1,365", 
-                                              # f"finidat = '{finit}'",
+                                              f"finidat = '{finit}'",
                                               outformat]
 
 # "hist_fincl2 = 'QRUNOFF','H2OSNO','H2OSFC','ZWT','ZWT_PERCH','SOILWATER_10CM','EFLX_LH_TOT','QDRAI','QDRAI_PERCH','QOVER','QH2OSFC','QFLX_SNOW_DRAIN','RAIN','SOILLIQ','SOILICE','VOLUMETRIC_STREAMFLOW','STREAM_WATER_DEPTH','STREAM_WATER_VOLUME'"
@@ -161,15 +161,15 @@ config_calib['files'] = {}
 config_calib['files']['path_script_calib'] = '/glade/u/home/guoqiang/CTSM_repos/CTSM_calibration/src/calibration'
 config_calib['files']['path_script_MOASMO'] = "/glade/u/home/guoqiang/CTSM_repos/CTSM_calibration/src/MOASMO_support"
 
-idi = df_info.iloc[basin_num]['hru_id']
-paramfile = f'/glade/work/guoqiang/CTSM_CAMELS/data_paramcailb/ParamCalib_{idi}.csv'
-if not os.path.isfile(paramfile):
-    sys.exit(f'paramfile does not exist: {paramfile}')
-config_calib['files']['file_calib_param'] = paramfile
-# config_calib['files']['file_calib_param'] = '/glade/u/home/guoqiang/CTSM_repos/CTSM_calibration/src/parameter/param_ASG_20221206_moasmo.csv'
+#idi = df_info.iloc[basin_num]['hru_id']
+#paramfile = f'/glade/work/guoqiang/CTSM_CAMELS/data_paramcailb/ParamCalib_{idi}.csv'
+#if not os.path.isfile(paramfile):
+#    sys.exit(f'paramfile does not exist: {paramfile}')
+#config_calib['files']['file_calib_param'] = paramfile
+config_calib['files']['file_calib_param'] = '/glade/work/elkoukah/empirical/tools/CTSM_calibration/src/parameter/CTSM_CAMELS_SA_param_240202_smallrange_PTFs.csv'
 
 config_calib['files']['file_Qobs'] = file_Qobs
-config_calib['files']['path_calib'] = f"/glade/campaign/cgd/tss/people/guoqiang/CTSM_CAMELS_proj/Calib_HH_MOASMO/{level}_{basin_num}_MOASMOcalib" # if not provided, just use default settings (i.e., a folder within the same folder with the CTSM case)
+config_calib['files']['path_calib'] = f"{outpath_case}/{level}_{basin_num}_MOASMOcalib" # if not provided, just use default settings (i.e., a folder within the same folder with the CTSM case)
 
 config_calib['eval'] = {}
 config_calib['eval']['ignore_month'] = 12

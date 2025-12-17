@@ -11,15 +11,15 @@ iter_end = int(sys.argv[1]) # e.g., iter_end=2 means outputs from iter0 and iter
 ncpus = int(sys.argv[2]) 
 # ncpus = 20
 # iterend = 1
-numruns = 50
+numruns = 100
 
 only_checkruns = False
 
 infile_basin_info = f"/glade/work/guoqiang/CTSM_CAMELS/data_mesh_surf/HillslopeHydrology/CAMELS_level1_basin_info.csv"
-infile_param_info = '/glade/u/home/guoqiang/CTSM_repos/CTSM_calibration/src/parameter/CTSM_CAMELS_calibparam_2410.csv'
+infile_param_info = '/glade/work/elkoukah/empirical/tools/CTSM_calibration/src/parameter/CTSM_CAMELS_SA_param_240202_smallrange_PTFs.csv'
 infile_attr_foruse = '/glade/u/home/guoqiang/CTSM_repos/CTSM_calibration/data/camels_attributes_table_TrainModel.csv'
-inpath_moasmo = "/glade/campaign/cgd/tss/people/guoqiang/CTSM_CAMELS_proj/Calib_HH_emulator"
-path_CTSM_case_all = f'/glade/work/guoqiang/CTSM_CAMELS/Calib_HH_emulator'
+inpath_moasmo = "/glade/campaign/univ/umsu0012/CTSM_CAMELS/Calib_HH_MOASMO"
+path_CTSM_case_all = f'/glade/campaign/univ/umsu0012/CTSM_CAMELS/Calib_HH_MOASMO'
 
 # trainmode = 'trainbasin' # allbasin; trainbasin
 # trainmode = 'allbasin_2err'
@@ -75,7 +75,7 @@ def check_runs_and_merge(tarbasin, iter_end, numruns, path_CTSM_case_all, suffix
         path_MOASMOcalib = f'{path_CTSM_base}_calib'
     else:
         path_MOASMOcalib = config['path_calib']
-    path_archive = f'{path_MOASMOcalib}/ctsm_outputs_{suffix}'
+    path_archive = f'{path_MOASMOcalib}/ctsm_outputs'
         
     os.makedirs(path_MOASMOcalib, exist_ok=True) 
 
@@ -148,9 +148,9 @@ for tarbasin in target_index:
         path_MOASMOcalib = config['path_calib']
         
     # outputs
-    path_paramset = f'{path_MOASMOcalib}/param_sets_{suffix}'
-    path_submit = f'{path_MOASMOcalib}/run_model_{suffix}'
-    path_archive = f'{path_MOASMOcalib}/ctsm_outputs_{suffix}'
+    path_paramset = f'{path_MOASMOcalib}/param_sets'
+    path_submit = f'{path_MOASMOcalib}/run_model'
+    path_archive = f'{path_MOASMOcalib}/ctsm_outputs'
         
     os.makedirs(path_MOASMOcalib, exist_ok=True) 
     

@@ -135,12 +135,12 @@ def read_camels_attributes(infile_basin_info, outfile, train_index):
     
         # Load basin attributes for this cluster
         attfiles = [
-            "/glade/campaign/ral/hap/common/camels/camels_geol.txt",
-            "/glade/campaign/ral/hap/common/camels/camels_hydro.txt",
-            "/glade/campaign/ral/hap/common/camels/camels_clim.txt",
-            "/glade/campaign/ral/hap/common/camels/camels_loc_topo.txt",
-            "/glade/campaign/ral/hap/common/camels/camels_soil.txt",
-            "/glade/campaign/ral/hap/common/camels/camels_vege.txt",
+            "/glade/work/elkoukah/inputs/camels/camels_geol.txt",
+            "/glade/work/elkoukah/inputs/camels/camels_hydro.txt",
+            "/glade/work/elkoukah/inputs/camels/camels_clim.txt",
+            "/glade/work/elkoukah/inputs/camels/camels_loc_topo.txt",
+            "/glade/work/elkoukah/inputs/camels/camels_soil.txt",
+            "/glade/work/elkoukah/inputs/camels/camels_vege.txt",
         ]
     
         for i in range(len(attfiles)):
@@ -210,7 +210,7 @@ def load_basin_param_bounds(inpath_moasmo, df_param_defa, file_param_lb, file_pa
         param_ub_values = df_param_defa.values.copy()
 
         for i in range(len(train_index)):
-            file = f"{inpath_moasmo}/level1_{train_index[i]}_calib/param_sets_{suffix}/all_default_parameters.pkl"
+            file = f"{inpath_moasmo}/level1_{train_index[i]}_MOASMOcalib/param_sets/all_default_parameters.pkl"
             dfi = pd.read_pickle(file)
 
             for j in range(len(dfi['Parameter'].values)):
@@ -243,7 +243,7 @@ def load_all_basin_params_metrics(inpath_moasmo, df_param_defa, df_basin_info, t
         for i in range(len(train_index)):
 
             # load param
-            file_param = f"{inpath_moasmo}/level1_{train_index[i]}_calib/ctsm_outputs_{suffix}/iter{tariter}_all_meanparam.csv"
+            file_param = f"{inpath_moasmo}/level1_{train_index[i]}_MOASMOcalib/ctsm_outputs/iter{tariter}_all_meanparam.csv"
             df1 = pd.read_csv(file_param)
 
             parami = np.tile(df_param_defa.iloc[i].values, (len(df1), 1))
@@ -259,7 +259,7 @@ def load_all_basin_params_metrics(inpath_moasmo, df_param_defa, df_basin_info, t
                 df_param = pd.concat([df_param, df1])
 
             # load metric
-            file_metric = f"{inpath_moasmo}/level1_{train_index[i]}_calib/ctsm_outputs_{suffix}/iter{tariter}_many_metrics_mizuroute_s-1.csv"
+            file_metric = f"{inpath_moasmo}/level1_{train_index[i]}_MOASMOcalib/ctsm_outputs/iter{tariter}_many_metrics_mizuroute_s-1.csv"
             df2 = pd.read_csv(file_metric)
             metnames = df2.columns
 
@@ -406,8 +406,8 @@ def run_nsga2_optimization(em_model, xlb_mean, xub_mean, num_runs=100, pop_size=
 
 
 def generate_param_files(tarbasin, tarbasin_id, em_model, xlb_mean, xub_mean, param_names, inpath_moasmo, numruns, iterend, suffix, num_objfunc=1, times=3):
-    path_CTSM_case = f'/glade/work/guoqiang/CTSM_CAMELS/Calib_HH_emulator/level1_{tarbasin}'
-    outpath = f'{inpath_moasmo}/level1_{tarbasin}_calib/param_sets_{suffix}'
+    path_CTSM_case = f'/glade/campaign/univ/umsu0012/CTSM_CAMELS/Calib_HH_MOASMO/level1_{tarbasin}'
+    outpath = f'{inpath_moasmo}/level1_{tarbasin}_MOASMOcalib/param_sets'
     os.makedirs(outpath, exist_ok=True)
 
     if num_objfunc == 1:
@@ -434,7 +434,7 @@ def generate_param_files(tarbasin, tarbasin_id, em_model, xlb_mean, xub_mean, pa
     
         final_solutions_array = np.array(nsga2_all_solutions)
     
-    df_info = pd.read_pickle(f'{inpath_moasmo}/level1_{tarbasin}_calib/param_sets_{suffix}/paramset_iter0_trial0.pkl')
+    df_info = pd.read_pickle(f'{inpath_moasmo}/level1_{tarbasin}_MOASMOcalib/param_sets/paramset_iter0_trial0.pkl')
     df_info = df_info.loc[df_info['Default'] != 'None']
     df_info['Factor'] = np.nan
     df_info['Value'] = np.nan
@@ -581,7 +581,7 @@ def parallel_process_basins_predictunseen(xlb_mean_all, xub_mean_all, param_name
 
 def generate_param_files_norm(tarbasin, tarbasin_id, em_model, xlb_mean, xub_mean, param_names, inpath_moasmo, numruns, iterend, suffix, num_objfunc=1, normdict={}, times=3):
     path_CTSM_case = f'/glade/work/guoqiang/CTSM_CAMELS/Calib_HH_emulator/level1_{tarbasin}'
-    outpath = f'{inpath_moasmo}/level1_{tarbasin}_calib/param_sets_{suffix}'
+    outpath = f'{inpath_moasmo}/level1_{tarbasin}_MOASMOcalib/param_sets'
     os.makedirs(outpath, exist_ok=True)
 
     if num_objfunc == 1:
@@ -608,8 +608,8 @@ def generate_param_files_norm(tarbasin, tarbasin_id, em_model, xlb_mean, xub_mea
     
         final_solutions_array = np.array(nsga2_all_solutions)
     
-    # df_info = pd.read_pickle(f'{inpath_moasmo}/level1_{tarbasin}_calib/param_sets_{suffix}/paramset_iter0_trial0.pkl')
-    df_info = pd.read_pickle(f'{inpath_moasmo}/level1_{tarbasin}_calib/param_sets/paramset_iter0_trial0.pkl')
+    # df_info = pd.read_pickle(f'{inpath_moasmo}/level1_{tarbasin}_calib/param_sets{suffix}/paramset_iter0_trial0.pkl')
+    df_info = pd.read_pickle(f'{inpath_moasmo}/level1_{tarbasin}_MOASMOcalib/param_sets/paramset_iter0_trial0.pkl')
     df_info = df_info.loc[df_info['Default'] != 'None']
     df_info['Factor'] = np.nan
     df_info['Value'] = np.nan
@@ -778,6 +778,7 @@ def allbasin_emulator_train_and_optimize(infile_basin_info, infile_param_info, i
     print("Number of original parameter sets:", len(index))
     print("Number of final parameter sets:", len(df_param))
 
+    print(df_att.columns, '\n', useattrs)
     # Prepare model input and output
     df_input = df_param.copy()
     df_input["hru_id"] = df_basinid["hru_id"]
@@ -790,7 +791,7 @@ def allbasin_emulator_train_and_optimize(infile_basin_info, infile_param_info, i
     for att in useattrs:
         if df_input[att].dtype == "object":
             print('Convert', att, 'to one-hot encoding')
-            enc = OneHotEncoder(sparse=False)
+            enc = OneHotEncoder(sparse_output=False)
             enc.fit(df_input[[att]])
             encnames = [att + "_" + str(i) for i in range(len(enc.categories_[0]))]
             print('New columns:', encnames)

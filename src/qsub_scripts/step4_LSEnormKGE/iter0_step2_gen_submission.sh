@@ -4,6 +4,6 @@
 
 iter=0 # iteration number
 basin_on_one_node=8 # number of basins in one node
-script=/glade/u/home/guoqiang/CTSM_repos/CTSM_calibration/src/MOASMO_support/main_emulator_part2_submission.py
+script=/glade/work/elkoukah/empirical/tools/CTSM_calibration/src/MOASMO_support/main_emulator_part2_submission_LSE.py
 
 python $script $iter $basin_on_one_node
